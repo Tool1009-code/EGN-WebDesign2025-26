@@ -363,26 +363,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (intro) intro.style.display = "none";
     }, 4000);
 
-    /* ---------------- AUDIO AUTOPLAY ENGINE ---------------- */
-    const introAudio = document.getElementById("egnIntro");
-    introAudio.volume = 1.0;
-
-    // Try autoplay immediately
-    const tryPlay = () => introAudio.play().catch(() => {});
-    tryPlay();                // Attempt 1
-    setTimeout(tryPlay, 200); // Attempt 2
-    setTimeout(tryPlay, 800); // Attempt 3
-
-    // PRIORITY FALLBACK 1: play on first scroll (highest priority)
-    document.addEventListener("scroll", () => {
-        introAudio.play();
-    }, { once: true });
-
-    // PRIORITY FALLBACK 2: play on first click (only if scroll never happened)
-    document.addEventListener("click", () => {
-        introAudio.play();
-    }, { once: true });
-
+   
 });
 </script>
 
